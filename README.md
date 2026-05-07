@@ -21,7 +21,7 @@ This is a screen for senior judgement under stakeholder pressure, not for raw co
 ## Mechanics
 
 - **Time**: 30 minutes, starting the moment your topic assignment lands. Reading this `README.md` and the topic files in advance is free — feel free to clone, browse, and bookmark before the test.
-- **Branch**: `submission/<your-name>`. Open a PR against `main`.
+- **Submission flow**: fork this repo to your own GitHub account, push `submission/<your-name>` to your fork, and open a PR from your fork against `CloudBater/meteorfall-call:main`. You don't have write access to the upstream repo — that's expected.
 - **Stack**: free choice for FE and BE. Both are required.
 - **BE proxies Gemini**: the FE never holds the API key. The Gemini key is delivered out-of-band (Slack/email).
 - **Data layer**: [DummyJSON](https://dummyjson.com) snapshots baked into `data/` as static JSON (`products.json`, `users.json`, `recipes.json`). No network calls required. The shape matches the live API; the live URL works too but rate-limits aggressively (~1–2 req/s).
@@ -61,14 +61,27 @@ If any of these red on your PR, a human won't even look:
 
 ## Setup
 
+Fork `CloudBater/meteorfall-call` to your own GitHub account first (use the **Fork** button in the top-right of the repo page), then:
+
 ```bash
-git clone https://github.com/CloudBater/meteorfall-call.git
+# clone YOUR fork, not the upstream
+git clone https://github.com/<your-github-username>/meteorfall-call.git
 cd meteorfall-call
 cp .env.example .env
 # paste the GEMINI_API_KEY we sent you out-of-band
 cp PLAN.template.md PLAN.md
 # fill PLAN.md before you start coding
 ```
+
+When you're ready to submit:
+
+```bash
+git checkout -b submission/<your-name>
+# ... commit your work ...
+git push -u origin submission/<your-name>
+```
+
+Then open a PR on GitHub from `<your-username>:submission/<your-name>` → `CloudBater/meteorfall-call:main`. The "Compare & pull request" banner appears on your fork after the push.
 
 ## On AI tools
 
